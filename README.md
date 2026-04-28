@@ -87,13 +87,13 @@ All timestamps are stored in **Asia/Kolkata (IST)** timezone.
 #  API Request Examples
 
 ##  Register User
-```json
 {
   "mobile": "9876543210",
   "email": "test@example.com",
   "profile_image": "base64-image-data",
   "password": "password123"
 }
+
 
 ## Generate OTPr
 {
@@ -105,23 +105,27 @@ OR
 {
   "mobile": "9876543210"
 }
-🔐 Verify OTP + Login
+
+## Verify OTP + Login
 {
   "email": "test@example.com",
   "otp": "123456"
 }
-🔑 Verify Password
+
+## Verify Password
 {
   "email": "test@example.com",
   "password": "password123"
 }
-🔄 Change Password
+
+## Change Password
 {
   "old_password": "password123",
   "new_password": "newpassword123",
   "confirm_password": "newpassword123"
 }
-Headers:
+
+## Headers:
 Authorization: Bearer <JWT_TOKEN>
 Content-Type: application/json
 🔒 Security Features
@@ -131,16 +135,17 @@ OTP expiry (5 minutes)
 OTP single-use enforcement
 SQL injection protection (Eloquent ORM)
 Input validation
-⏱️ Timezone Handling
 
+## Timezone Handling
 All timestamps are stored in:
-
 Asia/Kolkata (IST)
 
 Example:
 
 $date = new DateTime('now', new DateTimeZone('Asia/Kolkata'));
-🧪 Testing (Postman)
+
+
+## Testing (Postman)
 Steps:
 Import postman_collection.json
 Run APIs in order:
@@ -149,7 +154,9 @@ Generate OTP
 Verify OTP (Login)
 Verify Password
 Change Password
-📁 Project Structure
+
+
+## Project Structure
 php-auth-assignment/
 │
 ├── app/
@@ -169,7 +176,8 @@ php-auth-assignment/
 ├── README.md
 ├── .env.example
 └── composer.json
-⚙️ Setup Instructions
+
+## Setup Instructions
 composer install
 
 cp .env.example .env
@@ -179,7 +187,8 @@ php artisan key:generate
 php artisan migrate
 
 php artisan serve
-📬 Postman Collection
+
+## Postman Collection
 
 Import this file into Postman:
 
@@ -192,7 +201,7 @@ It contains all APIs for testing.
 PHP Developer Assignment Project
 Built as part of backend evaluation.
 
-📌 Key Highlights
+## Key Highlights
 
 ✔ Secure authentication system
 ✔ OTP-based login flow
@@ -201,10 +210,9 @@ Built as part of backend evaluation.
 ✔ Clean REST API structure
 ✔ Production-level validation
 
-🎯 Conclusion
+## Conclusion
 
 This project demonstrates a complete backend authentication system using Laravel, including:
-
 Secure login flow
 OTP verification
 JWT authentication
