@@ -1,0 +1,232 @@
+{
+  "info": {
+    "_postman_id": "a2cd8280-0fb4-4528-a86e-3b329d36c341",
+    "name": "PHP Auth Assignment",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "26235456"
+  },
+  "item": [
+    {
+      "name": "Register User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"mobile\": \"7876573211\",\r\n  \"email\": \"gouravexample.kjjcom\",\r\n  \"profile_image\": \"sample-image-data\",\r\n  \"password\": \"\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/login/register",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "login",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Generate OTP",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"mobile\": \"9876543210\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/login/generateOTP",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "login",
+            "generateOTP"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Verify OTP (Login)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"mobile\": \"9876543210\",\r\n  \"otp\": \"870293\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/login/verifyOTP",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "login",
+            "verifyOTP"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Verify Password",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"test@example.com\",\r\n  \"password\": \"password123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/password/verify-password",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "password",
+            "verify-password"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Change Password",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2xvZ2luL3ZlcmlmeU9UUCIsImlhdCI6MTc3NzM5MTAyNiwiZXhwIjoxNzc3Mzk0NjI2LCJuYmYiOjE3NzczOTEwMjYsImp0aSI6IngxaUJtcmlFZmpmMkU2amsiLCJzdWIiOiIxIiwicHJ2IjoiMjNiZDVjODk0OWY2MDBhZGIzOWU3MDFjNDAwODcyZGI3YTU5NzZmNyIsImVtYWlsIjoidGVzdEBleGFtcGxlLmNvbSIsIm1vYmlsZSI6Ijk4NzY1NDMyMTAifQ._O1EopGG862bVilqggsg11ckRy07a1mSeasv_YLhozM",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"old_password\": \"newpassword123\",\r\n  \"new_password\": \"newpassword1123\",\r\n  \"confirm_password\": \"newpassword12\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/password/change-password?Content-Type=application/json&Accept=application/json&Authorization=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2xvZ2luL3ZlcmlmeU9UUCIsImlhdCI6MTc3NzM5MTAyNiwiZXhwIjoxNzc3Mzk0NjI2LCJuYmYiOjE3NzczOTEwMjYsImp0aSI6IngxaUJtcmlFZmpmMkU2amsiLCJzdWIiOiIxIiwicHJ2IjoiMjNiZDVjODk0OWY2MDBhZGIzOWU3MDFjNDAwODcyZGI3YTU5NzZmNyIsImVtYWlsIjoidGVzdEBleGFtcGxlLmNvbSIsIm1vYmlsZSI6Ijk4NzY1NDMyMTAifQ._O1EopGG862bVilqggsg11ckRy07a1mSeasv_YLhozM",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "password",
+            "change-password"
+          ],
+          "query": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "Authorization",
+              "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2xvZ2luL3ZlcmlmeU9UUCIsImlhdCI6MTc3NzM5MTAyNiwiZXhwIjoxNzc3Mzk0NjI2LCJuYmYiOjE3NzczOTEwMjYsImp0aSI6IngxaUJtcmlFZmpmMkU2amsiLCJzdWIiOiIxIiwicHJ2IjoiMjNiZDVjODk0OWY2MDBhZGIzOWU3MDFjNDAwODcyZGI3YTU5NzZmNyIsImVtYWlsIjoidGVzdEBleGFtcGxlLmNvbSIsIm1vYmlsZSI6Ijk4NzY1NDMyMTAifQ._O1EopGG862bVilqggsg11ckRy07a1mSeasv_YLhozM"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

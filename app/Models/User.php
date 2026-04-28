@@ -11,6 +11,9 @@ class User extends Authenticatable implements JWTSubject
 {
     use HasFactory, Notifiable;
 
+    /**
+     * Mass assignable fields
+     */
     protected $fillable = [
         'mobile',
         'email',
@@ -25,11 +28,19 @@ class User extends Authenticatable implements JWTSubject
         'login_count',
     ];
 
+    /**
+     * Hidden fields from API responses
+     */
     protected $hidden = [
         'password',
         'remember_token',
+        'email_otp',
+        'mobile_otp',
     ];
 
+    /**
+     * Type casting
+     */
     protected function casts(): array
     {
         return [
@@ -37,17 +48,27 @@ class User extends Authenticatable implements JWTSubject
             'mobile_otp_generated_at' => 'datetime',
             'email_otp_used' => 'boolean',
             'mobile_otp_used' => 'boolean',
+            'login_count' => 'integer',
             'password' => 'hashed',
         ];
     }
 
+    /**
+     * JWT Identifier
+     */
     public function getJWTIdentifier()
     {
         return $this->getKey();
     }
 
+    /**
+     * Custom JWT Claims
+     */
     public function getJWTCustomClaims()
     {
-        return [];
+        return [
+            'email' => $this->email,
+        'mobile' => $this->mobile,
+        ];
     }
 }
